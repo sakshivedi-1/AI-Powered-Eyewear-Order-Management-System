@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login — Eyewear OMS</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="login-page">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="icon">👁️</div>
+      <h1>Eyewear OMS</h1>
+      <p>AI-Powered Order Management</p>
+    </div>
+    <div class="login-error" id="loginError"></div>
+    <form id="loginForm">
+      <div class="form-group">
+        <label class="form-label">Username</label>
+        <input class="form-control" type="text" id="username" placeholder="Enter username" autocomplete="username" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-control" type="password" id="password" placeholder="Enter password" autocomplete="current-password" required>
+      </div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;padding:12px" type="submit" id="loginBtn">
+        Sign In
+      </button>
+    </form>
+    <p style="text-align:center;font-size:12px;color:var(--text2);margin-top:20px">
+      Demo: <strong>admin</strong> / <strong>admin123</strong>
+    </p>
+  </div>
+</div>
+<script>
+document.getElementById('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = document.getElementById('loginBtn');
+  const err = document.getElementById('loginError');
+  btn.textContent = 'Signing in...'; btn.disabled = true; err.style.display='none';
+  try {
+    const r = await fetch('/api/auth/login', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ username: document.getElementById('username').value, password: document.getElementById('password').value }),
+      credentials:'include'
+    });
+    const data = await r.json();
+    if (r.ok) { window.location.href = '/index.html'; }
+    else { err.textContent = data.error || 'Login failed'; err.style.display='block'; }
+  } catch(ex) { err.textContent = 'Connection error'; err.style.display='block'; }
+  btn.textContent = 'Sign In'; btn.disabled = false;
+});
+// Redirect if already logged in
+fetch('/api/auth/me',{credentials:'include'}).then(r=>{ if(r.ok) window.location.href='/index.html'; });
+</script>
+</body>
+</html>
