@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+APScheduler
+bcrypt
+pydantic
+python-multipart
+jinja2
+itsdangerous
