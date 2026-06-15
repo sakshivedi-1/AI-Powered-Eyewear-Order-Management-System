@@ -47,3 +47,4 @@ This system uses a **Stage-Weighted Scoring Algorithm** rather than an LLM for T
 
 ## Deployment
 A `render.yaml` file is included for instant, free-tier deployment on Render.com as a Web Service.
+Live URL: https://ai-powered-eyewear-order-management-ti5s.onrender.com
