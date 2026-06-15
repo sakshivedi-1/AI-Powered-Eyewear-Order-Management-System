@@ -4,3 +4,4 @@ backend/data/
 *.db
 *.log
 .DS_Store
+.env
